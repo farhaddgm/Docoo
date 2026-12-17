@@ -11,7 +11,7 @@ RUN go get google.golang.org/grpc@v1.84.0 golang.org/x/net@v0.62.0 github.com/go
 
 # PostgreSQL 18 + pgvector with WAL-G for continuous WAL archiving and point-in-time
 # recovery (NFR-REL-004: RPO 15 minutes). Archiving is active once WALG_S3_PREFIX is set.
-FROM pgvector/pgvector:0.8.7-pg18@sha256:2358fcba361ed2233a5ed81b5fe4ca779ccb304120ce531a3bf51c0ed7e2bc11
+FROM pgvector/pgvector:1.0.0-pg18@sha256:63e9cea029fb69c2afb405eadc3e39e40d0619028d7745d203c04fd3352d3f2d
 RUN apt-get update && apt-get upgrade -y --no-install-recommends \
  && rm -rf /var/lib/apt/lists/* /usr/local/bin/gosu
 COPY --from=builder /out/wal-g /usr/local/bin/wal-g
